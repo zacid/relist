@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String    @id @default(cuid())
+  email           String    @unique
+  name            String
+  passwordHash    String
+  avatarUrl       String?
+  stripeAccountId String?
+  createdAt       DateTime  @default(now())
+  listings        Listing[]
+  offersAsBuyer   Offer[]   @relation("BuyerOffers")
+  transactions    Transaction[] @relation("BuyerTransactions")
+}
+
+model Listing {
+  id          String    @id @default(cuid())
+  title       String
+  description String
+  price       Int
+  category    String
+  condition   String
+  location    String
+  status      String    @default("active")
+  images      String[]
+  sellerId    String
+  seller      User      @relation(fields: [sellerId], references: [id])
+  offers      Offer[]
+  transaction Transaction?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Offer {
+  id          String    @id @default(cuid())
+  amount      Int
+  message     String?
+  status      String    @default("pending")
+  listingId   String
+  listing     Listing   @relation(fields: [listingId], references: [id])
+  buyerId     String
+  buyer       User      @relation("BuyerOffers", fields: [buyerId], references: [id])
+  transaction Transaction?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Transaction {
+  id                    String   @id @default(cuid())
+  listingId             String   @unique
+  listing               Listing  @relation(fields: [listingId], references: [id])
+  offerId               String?  @unique
+  offer                 Offer?   @relation(fields: [offerId], references: [id])
+  buyerId               String
+  buyer                 User     @relation("BuyerTransactions", fields: [buyerId], references: [id])
+  stripePaymentIntentId String?
+  amount                Int
+  status                String   @default("pending")
+  createdAt             DateTime @default(now())
+}

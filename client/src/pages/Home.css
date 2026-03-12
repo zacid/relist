@@ -1,0 +1,62 @@
+.home { padding-top: var(--nav-height); }
+
+.hero {
+  background: var(--ink); color: var(--warm-white);
+  padding: 64px 0 72px; margin-bottom: 48px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -60px; right: -60px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: var(--accent); opacity: 0.12;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -80px; left: 20%;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: var(--accent); opacity: 0.08;
+}
+
+.hero-eyebrow {
+  font-size: 13px; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; color: rgba(253,251,248,0.6); margin-bottom: 12px;
+}
+.hero-title {
+  font-family: var(--font-serif); font-size: clamp(36px, 6vw, 56px);
+  line-height: 1.1; margin-bottom: 32px; letter-spacing: -0.5px;
+}
+.hero-title em { color: var(--accent); font-style: italic; }
+
+.hero-search { display: flex; gap: 10px; max-width: 540px; position: relative; z-index: 1; }
+.hero-search-input {
+  flex: 1; background: rgba(253,251,248,0.1) !important;
+  border-color: rgba(253,251,248,0.2) !important; color: var(--warm-white) !important;
+  font-size: 15px;
+}
+.hero-search-input::placeholder { color: rgba(253,251,248,0.45) !important; }
+.hero-search-input:focus { border-color: rgba(253,251,248,0.5) !important; }
+
+.home-section { margin-bottom: 48px; }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.section-title { font-family: var(--font-serif); font-size: 24px; color: var(--ink); margin-bottom: 20px; }
+.section-header .section-title { margin-bottom: 0; }
+
+.category-grid {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.category-pill {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-radius: 40px;
+  border: 1.5px solid var(--border); background: var(--warm-white);
+  font-size: 13px; font-weight: 500; color: var(--ink);
+  cursor: pointer; transition: all 0.15s; font-family: var(--font-sans);
+}
+.category-pill:hover { border-color: var(--ink); background: var(--cream); }
+.category-icon { font-size: 15px; line-height: 1; }
+.category-label { white-space: nowrap; }
+
+@media (max-width: 600px) {
+  .hero { padding: 40px 0 48px; }
+  .hero-search { flex-direction: column; }
+  .category-label { display: none; }
+  .category-pill { padding: 10px 14px; }
+}

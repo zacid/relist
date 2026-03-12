@@ -1,0 +1,6 @@
+.checkout-success-page { display: flex; align-items: center; justify-content: center; }
+.success-card { max-width: 440px; margin: 0 auto; text-align: center; padding: 48px 32px; background: var(--warm-white); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.success-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--success-light); color: var(--success); font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+.success-card h1 { font-family: var(--font-serif); font-size: 28px; margin-bottom: 10px; }
+.success-card p { color: var(--ink-muted); font-size: 14px; line-height: 1.6; margin-bottom: 28px; }
+.success-actions { display: flex; gap: 10px; justify-content: center; }
